@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>for you 🤍</title>
+<meta name="description" content="i made you something. tap to open.">
+<meta property="og:title" content="for you 🤍">
+<meta property="og:description" content="i made you something. tap to open.">
+<meta name="theme-color" content="#07040c">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌹</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Great+Vibes&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="locked">
+<canvas id="sky" aria-hidden="true"></canvas>
+
+<!-- ── intro ── -->
+<div id="gate">
+  <div class="term">
+    <div class="term-bar"><i></i><i></i><i></i><em>for_you.exe</em></div>
+    <pre id="termText"></pre>
+    <button id="openBtn" class="btn hidden">open it 🤍</button>
+  </div>
+</div>
+
+<button id="musicBtn" class="hidden" aria-label="toggle music">♪</button>
+
+<main>
+  <!-- ── the rose ── -->
+  <section id="bloom">
+    <canvas id="rose" aria-label="a rose made out of the words i love you"></canvas>
+    <div class="bloom-text">
+      <h1 id="ily">I love you</h1>
+      <p id="ilySub">so much it doesn't fit in one flower</p>
+    </div>
+    <p id="tapRose">tap the rose ✿</p>
+    <div class="scroll-hint" id="scrollHint">keep going<span>↓</span></div>
+  </section>
+
+  <!-- ── miss you ── -->
+  <section id="miss" class="panel">
+    <p class="eyebrow">status report</p>
+    <h2 id="missLine" class="typed" data-text="I miss you so much it's honestly embarrassing."></h2>
+    <div class="meter" id="meter">
+      <div class="meter-label"><span>how much i miss you</span><b id="meterVal">0%</b></div>
+      <div class="meter-track"><div class="meter-fill" id="meterFill"></div></div>
+      <p class="meter-err" id="meterErr">⚠ error: number too big. cannot compute.<br>just know it's a lot. like, a lot a lot.</p>
+    </div>
+    <div id="countdown" class="countdown hidden">
+      <p class="eyebrow">until i get to hold you again</p>
+      <div class="cd">
+        <div><b id="cdD">0</b><span>days</span></div>
+        <div><b id="cdH">0</b><span>hours</span></div>
+        <div><b id="cdM">0</b><span>min</span></div>
+        <div><b id="cdS">0</b><span>sec</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── photos ── -->
+  <section id="us" class="panel">
+    <p class="eyebrow">exhibit a: us</p>
+    <h2>my favorite things<br><em>(all of them are you)</em></h2>
+    <p class="hint" id="collageHint">drag them around · click to look closer</p>
+    <div id="collage"></div>
+  </section>
+
+  <!-- ── her portrait ── -->
+  <section id="portrait" class="panel">
+    <p class="eyebrow">exhibit b: you</p>
+    <h2>you, written in<br><em>nothing but i love you's</em></h2>
+    <div class="portrait-wrap"><canvas id="face" aria-label="her portrait, drawn out of the words i love you"></canvas></div>
+    <p class="hint">drawn with <b id="faceCount">0</b> little "iloveyou"s · tap her ✿</p>
+  </section>
+
+  <!-- ── reasons ── -->
+  <section id="reasons" class="panel">
+    <p class="eyebrow">a jar of reasons</p>
+    <h2>why i love you</h2>
+    <button id="jar" aria-label="pull a reason out of the jar">
+      <svg viewBox="0 0 200 250" aria-hidden="true">
+        <rect x="58" y="14" width="84" height="26" rx="6" class="lid"/>
+        <rect x="50" y="36" width="100" height="10" rx="4" class="lid2"/>
+        <path d="M62 46 C40 60 30 80 30 110 L30 205 C30 228 46 240 70 240 L130 240 C154 240 170 228 170 205 L170 110 C170 80 160 60 138 46 Z" class="glass"/>
+        <g id="jarHearts"></g>
+        <path d="M48 100 C46 130 46 170 50 205" class="shine"/>
+      </svg>
+    </button>
+    <div id="reasonCard" class="reason-card">
+      <span id="reasonNum">tap the jar</span>
+      <p id="reasonText">there are a few in there. okay, more than a few.</p>
+    </div>
+  </section>
+
+  <!-- ── letter ── -->
+  <section id="letter" class="panel">
+    <p class="eyebrow">you've got mail</p>
+    <h2>a letter for you</h2>
+    <button class="envelope" id="envelope" aria-label="open the letter">
+      <span class="env-back"></span>
+      <span class="env-paper"></span>
+      <span class="env-front"></span>
+      <span class="flap"></span>
+      <span class="seal">♥</span>
+    </button>
+    <p class="hint" id="envHint">tap to open</p>
+    <article id="paper" class="paper hidden"></article>
+  </section>
+
+  <!-- ── finale ── -->
+  <section id="finale">
+    <canvas id="words"></canvas>
+    <p class="finale-hint">tap anywhere ♥</p>
+    <footer>made with every bit of my heart, for <span class="her-name"></span></footer>
+  </section>
+</main>
+
+<div id="lightbox" aria-hidden="true">
+  <button class="lb-close" aria-label="close">✕</button>
+  <button class="lb-prev" aria-label="previous">‹</button>
+  <figure><img alt=""><figcaption></figcaption></figure>
+  <button class="lb-next" aria-label="next">›</button>
+</div>
+
+<script src="config.js"></script>
+<script src="portrait.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
