@@ -90,6 +90,7 @@ window.LOVE = {
         "Today I asked you if you wanted our relationship, and idk if that was selfish of me. You've been away from home for such a long time, and your whole quality of life has changed. I told you I haven't changed, and I still miss you the same way.",
         "When you told me you didn't know your feelings, I was kinda hurt, but I understand. I'm going to keep loving you. We made a promise that we wouldn't let you going to the military change our relationship. Maybe all we need is a good conversation face to face. I hope that's the case.",
         "I'm sorry for adding this letter to the website, but it's meant to be a place for me to express my feelings.",
+        "I hope you enjoyed the flowers I picked out this morning. I have more gifts along the way — I have 3 more for you, hehe.",
         "I love you always. I'm super excited to see you and be with you soon.",
       ],
     },
