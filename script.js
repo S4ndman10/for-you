@@ -720,34 +720,75 @@
     });
   })();
 
-  /* ───────────── the letter ───────────── */
+  /* ───────────── the letters ───────────── */
   (() => {
-    const env = $("#envelope"), paper = $("#paper");
-    env.addEventListener("click", async () => {
-      if (env.classList.contains("open")) return;
-      env.classList.add("open");
-      const b = env.getBoundingClientRect();
-      burst(b.left + b.width / 2, b.top + b.height / 2, 12);
+    const row = $("#envRow"), paper = $("#paper"), tabs = $("#letterTabs");
+    const L = (C.letters && C.letters.length) ? C.letters
+      : [{ date: "", text: C.letter || [] }];          // old single-letter config still works
+    if (L.length === 1) { $("#letterTitle").textContent = "a letter for you"; $("#envHint").textContent = "tap to open"; }
+    let opened = false;
+
+    const items = L.map((l, i) => {
+      const b = document.createElement("button");
+      b.className = "env-item";
+      b.setAttribute("aria-label", "open letter " + (i + 1) + (l.date ? ", " + l.date : ""));
+      b.innerHTML =
+        '<span class="envelope"><span class="env-back"></span><span class="env-paper"></span>' +
+        '<span class="env-front"></span><span class="flap"></span><span class="seal">♥</span></span>' +
+        '<span class="env-label"></span>' + (l.isNew ? '<span class="env-new">new</span>' : "");
+      b.querySelector(".env-label").textContent = "no. " + (i + 1) + (l.date ? " · " + l.date : "");
+      b.addEventListener("click", () => openEnv(i));
+      row.append(b);
+      return b;
+    });
+
+    const tabBtns = L.map((l, i) => {
+      const t = document.createElement("button");
+      t.textContent = "no. " + (i + 1) + (l.date ? " · " + l.date : "");
+      t.addEventListener("click", () => {
+        show(i);
+        const top = paper.getBoundingClientRect().top;
+        if (top < 0) window.scrollBy({ top: top - 40, behavior: "smooth" });
+      });
+      tabs.append(t);
+      return t;
+    });
+
+    async function openEnv(i) {
+      if (opened) return;
+      opened = true;
+      items.forEach((b, j) => b.classList.add(j === i ? "open" : "gone"));
+      const r = items[i].getBoundingClientRect();
+      burst(r.left + r.width / 2, r.top + r.height / 2, 12);
       await sleep(1100);
-      env.classList.add("gone");
+      items[i].classList.add("gone");
       $("#envHint").classList.add("hidden");
       await sleep(800);
-      env.classList.add("hidden");
-      const paras = C.letter || [];
-      paras.forEach((t, i) => {
+      row.classList.add("hidden");
+      show(i);
+      if (L.length > 1) tabs.classList.remove("hidden");
+    }
+
+    function show(i) {
+      const l = L[i], paras = l.text || [];
+      const step = Math.min(0.75, 5 / Math.max(1, paras.length));
+      paper.textContent = "";
+      paper.style.animation = "none"; void paper.offsetWidth; paper.style.animation = "";
+      paras.forEach((t, k) => {
         const p = document.createElement("p");
         p.textContent = t;
-        if (i === paras.length - 1) p.className = "big";
-        p.style.animationDelay = 0.5 + i * 0.75 + "s";
+        if (k === paras.length - 1) p.className = "big";
+        p.style.animationDelay = 0.5 + k * step + "s";
         paper.append(p);
       });
       const sign = document.createElement("p");
       sign.className = "sign";
-      sign.textContent = "— " + (C.signedBy || "always yours") + " 🤍";
-      sign.style.animationDelay = 0.5 + paras.length * 0.75 + "s";
+      sign.textContent = "— " + (l.sign || C.signedBy || "always yours") + " 🤍";
+      sign.style.animationDelay = 0.5 + paras.length * step + "s";
       paper.append(sign);
       paper.classList.remove("hidden");
-    });
+      tabBtns.forEach((t, k) => t.classList.toggle("active", k === i));
+    }
   })();
 
   /* ───────────── finale — sparkles that spell things out ───────────── */

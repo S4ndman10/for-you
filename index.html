@@ -98,16 +98,11 @@
   <!-- ── letter ── -->
   <section id="letter" class="panel">
     <p class="eyebrow">you've got mail</p>
-    <h2>a letter for you</h2>
-    <button class="envelope" id="envelope" aria-label="open the letter">
-      <span class="env-back"></span>
-      <span class="env-paper"></span>
-      <span class="env-front"></span>
-      <span class="flap"></span>
-      <span class="seal">♥</span>
-    </button>
-    <p class="hint" id="envHint">tap to open</p>
+    <h2 id="letterTitle">letters for you</h2>
+    <div class="env-row" id="envRow"></div>
+    <p class="hint" id="envHint">pick one to open</p>
     <article id="paper" class="paper hidden"></article>
+    <nav class="letter-tabs hidden" id="letterTabs" aria-label="choose a letter"></nav>
   </section>
 
   <!-- ── finale ── -->
